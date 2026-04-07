@@ -88,7 +88,8 @@ The `notify.sh` script has a built-in debounce feature:
 - Subsequent notifications within `NOTIFICATION_DEBOUNCE` seconds are skipped
 - Set `NOTIFICATION_DEBOUNCE=0` for immediate notifications every time
 
-## Note for VSCode Users
+## Known Issue: VSCode Native UI
 
-Notification hooks may not work in VSCode extension due to a known issue.
-Consider using [Claude Code Notifier](https://marketplace.visualstudio.com/items?itemName=erdemgiray.claude-code-notifier) extension as a workaround.
+`Notification` and `PermissionRequest` hooks do not fire in VSCode Native UI mode due to missing subtype handlers in the extension. Other hooks (Stop, PreToolUse, PostToolUse, etc.) work normally. See [anthropics/claude-code#8985](https://github.com/anthropics/claude-code/issues/8985) for details.
+
+**Workaround:** Use terminal mode (`claude` in VS Code integrated terminal) for full hook support.
